@@ -3,481 +3,174 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Maestro's Ear</title>
-  
-  <!-- Insertion for Maestro's Ear Favicon from Maestros-Ear-Design.jpg -->
+  <title>Sam's Magical Ear</title>
   <link class="favicon" rel="icon" href="maestros-ear-design.jpg" type="image/jpeg">
-  
   <style>
-    :root {
-        --cosmic-bg: #03030c;
-        --panel-translucent: rgba(13, 17, 28, 0.75);
-        --neon-cyan: #00f3ff;
-        --neon-gold: #ffb700;
-        --neon-crimson: #ff0055;
-        --text-primary: #e6f1ff;
-        --border-glow: rgba(0, 243, 255, 0.25);
-    }
-
-    body {
-        background-color: var(--cosmic-bg);
-        background-image: 
-            radial-gradient(circle at 50% 20%, rgba(0, 243, 255, 0.12) 0%, transparent 50%),
-            radial-gradient(circle at 50% 80%, rgba(255, 0, 85, 0.08) 0%, transparent 60%);
-        color: var(--text-primary);
+    /* 1. The Deep Space Canvas */
+    body, html {
+        margin: 0; padding: 0;
+        background-color: #03030c;
+        display: flex; justify-content: center; align-items: center;
+        height: 100vh; overflow: hidden;
         font-family: 'Segoe UI', system-ui, sans-serif;
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin: 0;
-        padding: 16px;
-        box-sizing: border-box;
     }
 
-    /* TRANSLUCENT MAIN CONTAINER */
-    .maestro-viewport {
-        width: 100%;
-        max-width: 440px;
-        background: var(--panel-translucent);
-        border: 1px solid var(--border-glow);
-        border-radius: 28px;
-        padding: 24px 20px;
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 243, 255, 0.05);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 16px;
+    /* 2. Your Authentic Artwork (Locked 9:16 Aspect Ratio) */
+    .maestro-ui-board {
         position: relative;
-        overflow: hidden;
+        height: 100vh;
+        max-height: 900px;
+        aspect-ratio: 9/16;
+        /* This forces the browser to strictly use your image as the UI */
+        background: url('maestros-ear-design.jpg') center/cover no-repeat;
+        box-shadow: 0 0 50px rgba(0, 243, 255, 0.1);
     }
 
-    /* TOP KEY DETECTION CUE (Placed near bottom in visual flow to match mockup) */
-    .top-detection-cue {
-        font-size: 0.68rem;
-        font-weight: 800;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        color: var(--neon-gold);
-        text-shadow: 0 0 10px rgba(255, 183, 0, 0.6);
-        text-align: center;
-        border-top: 1px solid rgba(0, 243, 255, 0.15);
-        border-bottom: 1px solid rgba(0, 243, 255, 0.15);
-        padding: 10px 0;
-        width: 100%;
-        margin-top: 8px;
-    }
-
-    .top-detection-cue span {
-        color: var(--neon-cyan);
-        text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
-    }
-
-    /* DUAL CORE VISUAL CONTAINERS */
-    .core-section {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-        width: 100%;
-        margin: 4px 0;
-    }
-
-    .core-label {
-        font-size: 0.6rem;
-        font-weight: 700;
-        letter-spacing: 1.2px;
-        text-transform: uppercase;
-        color: #8b9bb4;
-        text-align: center;
-    }
-
-    /* HERO 1: FREQUENCY CORE (SPINNING SPECTRUM & TUNING FORK) */
-    .frequency-core-wrapper {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 180px;
-        height: 180px;
-    }
-
-    .maestro-button {
-        background: transparent;
+    /* 3. The Invisible Nervous System (Click Zones) */
+    .invisible-btn {
+        position: absolute;
+        background: rgba(255, 0, 85, 0.0); /* 100% Transparent */
+        cursor: pointer;
+        outline: none;
         border: none;
-        padding: 0;
-        cursor: pointer;
-        position: relative;
-        width: 160px;
-        height: 160px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        outline: none;
-        box-shadow: 0 0 30px rgba(0, 243, 255, 0.15);
-        transition: transform 0.2s ease;
     }
 
-    .maestro-button:hover {
-        transform: scale(1.03);
-    }
+    /* Map these percentages to overlay directly on your drawn buttons */
+    #maestro-btn { top: 15%; left: 25%; width: 50%; height: 28%; border-radius: 50%; }
+    #pill-vocal { top: 75%; left: 30%; width: 15%; height: 8%; border-radius: 20px; }
+    #pill-misc { top: 75%; left: 75%; width: 15%; height: 8%; border-radius: 20px; }
 
-    .maestro-button img {
+    /* 4. Live Telemetry Text Overlay */
+    .dynamic-readout {
+        position: absolute;
+        bottom: 8%; /* Sits exactly where your mockup text is */
         width: 100%;
-        height: 100%;
-        object-fit: contain;
-        border-radius: 50%;
-    }
-
-    .frequency-core-wrapper .spin-ring {
-        position: absolute;
-        inset: -6px;
-        border-radius: 50%;
-        border: 2px dashed var(--neon-cyan);
-        animation: rotateClockwise 12s linear infinite;
-        opacity: 0.6;
-        pointer-events: none;
-    }
-
-    /* CENTRAL TITLE LOGO (Visually hidden since it is curved inside the Maestro button PNG, semantic for SEO/A11y) */
-    .app-title-logo {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-    }
-
-    /* HERO 2: MAIN ANALYSIS "EYE" & CAMERA CORE (T-800 CYBERNETIC APERTURE) */
-    .analysis-eye-core {
-        width: 110px;
-        height: 110px;
-        border-radius: 50%;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: radial-gradient(circle, rgba(255, 0, 85, 0.2) 0%, rgba(10, 5, 20, 0.9) 75%);
-        border: 2px solid rgba(255, 183, 0, 0.5);
-        box-shadow: 0 0 30px rgba(255, 0, 85, 0.35), inset 0 0 20px rgba(255, 183, 0, 0.2);
-    }
-
-    .analysis-eye-core .iris-ring {
-        position: absolute;
-        inset: -6px;
-        border-radius: 50%;
-        border: 2px dotted var(--neon-gold);
-        animation: rotateCounter 6s linear infinite;
-        opacity: 0.85;
-    }
-
-    .analysis-eye-core .aperture-center {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: #000;
-        border: 2px solid var(--neon-crimson);
-        box-shadow: 0 0 15px var(--neon-crimson);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--neon-crimson);
-    }
-
-    .analysis-eye-core .eye-icon {
-        font-size: 1.2rem;
-        line-height: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    @keyframes rotateClockwise {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
-    }
-
-    @keyframes rotateCounter {
-        from { transform: rotate(360deg); }
-        to { transform: rotate(0deg); }
-    }
-
-    /* ADDITIONAL LAYOUT INTEGRATION STYLES */
-    .subhead {
-        font-size: 0.8rem;
-        color: #8b9bb4;
-        margin: 0 0 8px 0;
         text-align: center;
-        letter-spacing: 0.5px;
-    }
-
-    .status {
+        color: #ffb700;
         font-size: 0.85rem;
-        color: var(--text-primary);
-        text-align: center;
-        margin: 12px 0 4px 0;
-        min-height: 1.2rem;
-        letter-spacing: 0.5px;
-    }
-
-    .meter {
-        display: flex;
-        gap: 6px;
-        justify-content: center;
-        margin: 8px 0;
-        width: 100%;
-    }
-
-    .meter i {
-        display: block;
-        width: 6px;
-        height: 16px;
-        background: rgba(0, 243, 255, 0.1);
-        border-radius: 3px;
-        transition: background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .readout {
-        display: flex;
-        gap: 16px;
-        width: 100%;
-        justify-content: space-around;
-        margin-top: 12px;
-    }
-
-    .readout div {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: 16px;
-        padding: 10px 16px;
-        flex: 1;
-    }
-
-    .readout span {
-        font-size: 0.6rem;
-        font-weight: 700;
-        letter-spacing: 1px;
-        color: #8b9bb4;
-    }
-
-    .readout strong {
-        font-size: 1.4rem;
         font-weight: 800;
-        color: var(--neon-cyan);
-        margin-top: 4px;
-        text-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
-    }
-
-    .readout strong.found {
-        color: var(--neon-gold);
-        text-shadow: 0 0 10px rgba(255, 183, 0, 0.5);
-    }
-
-    .reset {
-        background: transparent;
-        border: 1px solid rgba(255, 0, 85, 0.3);
-        color: var(--neon-crimson);
-        padding: 10px 24px;
-        border-radius: 20px;
-        font-size: 0.75rem;
-        font-weight: 700;
         letter-spacing: 1px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        text-transform: uppercase;
-        margin-top: 12px;
-        outline: none;
-    }
-
-    .reset:hover {
-        background: rgba(255, 0, 85, 0.1);
-        box-shadow: 0 0 15px rgba(255, 0, 85, 0.2);
-        border-color: rgba(255, 0, 85, 0.6);
-    }
-
-    /* Listening state effects on viewport */
-    .maestro-viewport.listening {
-        border-color: rgba(255, 0, 85, 0.4);
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 0, 85, 0.1);
-    }
-
-    /* Spinning rings adjustments or color shifts when listening */
-    .maestro-viewport.listening .frequency-core-wrapper .spin-ring {
-        animation-duration: 4s; /* Spin faster when listening */
-        border-color: var(--neon-crimson);
-    }
-
-    .maestro-viewport.listening .analysis-eye-core .iris-ring {
-        animation-duration: 2s; /* Spin faster when listening */
-        border-color: var(--neon-cyan);
+        text-shadow: 0 0 10px rgba(255, 183, 0, 0.8);
     }
   </style>
 </head>
 <body>
-  <main class="instrument maestro-viewport" id="instrument" role="main" aria-label="The Maestro's Ear Tuning Instrument" data-state="idle">
-    
-    <!-- 2. HERO 1: FREQUENCY CORE & SPECTRUM ANALYZER (The active Maestro Button containing the design image) -->
-    <section class="core-section" aria-label="Frequency Core">
-        <span class="core-label">FREQUENCY CORE & ACTIVE SPECTRUM ANALYZER</span>
-        <div id="frequency-core" class="frequency-core-wrapper">
-          <div class="spin-ring" aria-hidden="true"></div>
-          <button class="maestro-button" id="maestro-btn" type="button" aria-label="Start Maestro's Ear">
-            <img src="https://thesmileappvalt.wordpress.com/wp-content/uploads/2026/03/6a0f29dd-0255-4ee6-8e19-03f7ce5e306b.png" alt="The Maestro's Ear">
-          </button>
-        </div>
-    </section>
 
-    <!-- 3. TITLE LOGO (Accessible semantic heading, visually hidden since title is curved in the bubble image) -->
-    <h1 class="app-title-logo">THE MAESTRO'S EAR</h1>
+  <!-- The UI Board holding your background image -->
+  <div class="maestro-ui-board" id="instrument" data-state="idle">
+     
+     <!-- Invisible Click Targets -->
+     <button id="maestro-btn" class="invisible-btn" aria-label="Listen"></button>
+     <button id="pill-vocal" class="invisible-btn" aria-label="Toggle Voice"></button>
+     <button id="pill-misc" class="invisible-btn" aria-label="Toggle Haptic"></button>
 
-    <!-- 4. HERO 2: MAIN ANALYSIS "EYE" & CAMERA CORE -->
-    <section class="core-section" aria-label="Main Analysis Core and Camera">
-        <span class="core-label">MAIN ANALYSIS CORE & VISUAL CAPTURE</span>
-        <div id="analysis-eye-core" class="analysis-eye-core" aria-label="Maestro Analysis and Camera">
-            <div class="iris-ring" aria-hidden="true"></div>
-            <div class="aperture-center">
-                <span class="eye-icon">👁️</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- (Placeholder for Part 2 Filter Pills & Part 3 Telemetry — existing pitch engine controls stay wired below) -->
-    
-    <p class="status" id="status" aria-live="polite">Tap the Maestro to tune in.</p>
-    <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    
-    <!-- 1. TOP KEY DETECTION & FREQUENCY CUE (Moved below controls to match the visual design flow of the mockup) -->
-    <div id="top-detection-cue" class="top-detection-cue" aria-live="polite">
-        THE MAESTRO'S EAR DETECTS A <span id="cue-note">C MAJOR</span> (<span id="cue-freq">440.00 Hz</span>)
-    </div>
-    
-    <section class="readout" aria-label="Pitch result">
-      <div><span>NOTE</span><strong id="note">—</strong></div>
-      <div><span>FREQUENCY</span><strong id="frequency">—</strong></div>
-    </section>
-    
-    <button class="reset" id="reset" type="button">RESET INSTRUMENT</button>
-  </main>
+     <!-- Live Readout injected over the image -->
+     <div id="status" class="dynamic-readout">TAP MAESTRO TO TUNE IN</div>
+  </div>
 
   <script>
-    // UX shell: states are idle → permission → listening → detected → result → reset.
-    const instrument = document.getElementById('instrument');
     const statusEl = document.getElementById('status');
-    const noteEl = document.getElementById('note');
-    const frequencyEl = document.getElementById('frequency');
-    function setState(state, message) {
-      instrument.dataset.state = state;
-      instrument.classList.toggle('listening', state === 'listening' || state === 'permission');
-      statusEl.textContent = message;
-      document.getElementById('maestro-btn').disabled = state === 'permission' || state === 'listening';
-    }
-    function resetInstrument() {
-      noteEl.textContent = '—'; frequencyEl.textContent = '—';
-      noteEl.classList.remove('found'); frequencyEl.classList.remove('found');
-      
-      const cueNoteEl = document.getElementById('cue-note');
-      const cueFreqEl = document.getElementById('cue-freq');
-      if (cueNoteEl) cueNoteEl.textContent = 'C MAJOR';
-      if (cueFreqEl) cueFreqEl.textContent = '440.00 Hz';
-      
-      setState('idle', 'Tap the Maestro to tune in.');
-    }
+const maestroBtn = document.getElementById('maestro-btn');
+const btnVoice = document.getElementById('pill-vocal');
+const btnHaptic = document.getElementById('pill-misc');
 
-    // 8. THE MAESTRO'S EAR (Pitch Detection) — protected core engine
-    let audioContext;
-    let analyser;
-    let microphoneStream;
-    let isListening = false;
-    const noteStrings = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-    function noteFromPitch(frequency) {
-        const noteNum = 12 * (Math.log(frequency / 440) / Math.log(2));
-        return Math.round(noteNum) + 69;
-    }
-    function autoCorrelate(buf, sampleRate) {
-        let SIZE = buf.length;
-        let rms = 0;
-        for (let i = 0; i < SIZE; i++) { let val = buf[i]; rms += val * val; }
-        rms = Math.sqrt(rms / SIZE);
-        if (rms < 0.01) return -1; 
-        let r1 = 0, r2 = SIZE - 1, thres = 0.2;
-        for (let i = 0; i < SIZE / 2; i++) if (Math.abs(buf[i]) < thres) { r1 = i; break; }
-        for (let i = 1; i < SIZE / 2; i++) if (Math.abs(buf[SIZE - i]) < thres) { r2 = SIZE - i; break; }
-        buf = buf.slice(r1, r2);
-        SIZE = buf.length;
-        let c = new Array(SIZE).fill(0);
-        for (let i = 0; i < SIZE; i++) { for (let j = 0; j < SIZE - i; j++) { c[i] = c[i] + buf[j] * buf[j + i]; } }
-        let d = 0; while (c[d] > c[d + 1]) d++;
-        let maxval = -1, maxpos = -1;
-        for (let i = d; i < SIZE; i++) { if (c[i] > maxval) { maxval = c[i]; maxpos = i; } }
-        let T0 = maxpos;
-        let x1 = c[T0 - 1], x2 = c[T0], x3 = c[T0 + 1];
-        let a = (x1 + x3 - 2 * x2) / 2;
-        let b = (x3 - x1) / 2;
-        if (a) T0 = T0 - b / (2 * a);
-        return sampleRate / T0;
-    }
+let voiceEnabled = true;
+let hapticsEnabled = true;
+let audioContext, analyser, microphoneStream;
+let isListening = false;
+const noteStrings = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 
-    const maestroBtn = document.getElementById('maestro-btn');
-    maestroBtn.addEventListener('click', async () => {
-        if (isListening) return;
-        try {
-            setState('permission', 'Allow microphone access to awaken the Maestro…');
-            microphoneStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            audioContext = new (window.AudioContext || window.webkitAudioContext)();
-            analyser = audioContext.createAnalyser();
-            analyser.fftSize = 2048;
-            const source = audioContext.createMediaStreamSource(microphoneStream);
-            source.connect(analyser);
-            isListening = true;
-            maestroBtn.classList.add('is-listening');
-            setState('listening', 'Maestro is listening… Play one clear note.');
-            let detectedPitches = [];
-            const buf = new Float32Array(2048);
-            const listeningInterval = setInterval(() => {
-                analyser.getFloatTimeDomainData(buf);
-                let pitch = autoCorrelate(buf, audioContext.sampleRate);
-                if (pitch !== -1) detectedPitches.push(pitch);
-            }, 100);
-            setTimeout(() => {
-                clearInterval(listeningInterval);
-                isListening = false;
-                maestroBtn.classList.remove('is-listening');
-                microphoneStream.getTracks().forEach(track => track.stop());
-                if(audioContext.state !== 'closed') audioContext.close();
-                if (detectedPitches.length > 0) {
-                    let sum = detectedPitches.reduce((a, b) => a + b, 0);
-                    let averagePitch = sum / detectedPitches.length;
-                    let noteNumber = noteFromPitch(averagePitch);
-                    let noteName = noteStrings[noteNumber % 12];
-                    instrument.dataset.state = 'detected';
-                    noteEl.textContent = noteName; frequencyEl.textContent = `${Math.round(averagePitch)} Hz`;
-                    noteEl.classList.add('found'); frequencyEl.classList.add('found');
-                    
-                    // Update cue elements
-                    const cueNoteEl = document.getElementById('cue-note');
-                    const cueFreqEl = document.getElementById('cue-freq');
-                    if (cueNoteEl) cueNoteEl.textContent = noteName;
-                    if (cueFreqEl) cueFreqEl.textContent = `${averagePitch.toFixed(2)} Hz`;
+// 1. Invisible Pill Toggles
+btnVoice.addEventListener('click', () => {
+    voiceEnabled = !voiceEnabled;
+    if (voiceEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance("Voice feedback active."));
+    }
+});
 
-                    setState('result', `The Maestro hears ${noteName} at ${Math.round(averagePitch)} Hz.`);
-                } else { setState('result', "It was too quiet. Give the Maestro one clear note."); }
-            }, 4000);
-        } catch (err) {
-            console.error(err);
-            setState('error', 'Microphone access was not granted. Reset and try again.');
-        }
-    });
-    document.getElementById('reset').addEventListener('click', resetInstrument);
+btnHaptic.addEventListener('click', () => {
+    hapticsEnabled = !hapticsEnabled;
+    if (hapticsEnabled && navigator.vibrate) navigator.vibrate([50, 50, 50]);
+});
+
+// 2. Pitch Detection Math
+function noteFromPitch(frequency) {
+    const noteNum = 12 * (Math.log(frequency / 440) / Math.log(2));
+    return Math.round(noteNum) + 69;
+}
+
+function autoCorrelate(buf, sampleRate) {
+    let SIZE = buf.length;
+    let rms = 0;
+    for (let i = 0; i < SIZE; i++) { rms += buf[i] * buf[i]; }
+    rms = Math.sqrt(rms / SIZE);
+    if (rms < 0.01) return -1; 
+    let r1 = 0, r2 = SIZE - 1, thres = 0.2;
+    for (let i = 0; i < SIZE / 2; i++) if (Math.abs(buf[i]) < thres) { r1 = i; break; }
+    for (let i = 1; i < SIZE / 2; i++) if (Math.abs(buf[SIZE - i]) < thres) { r2 = SIZE - i; break; }
+    buf = buf.slice(r1, r2);
+    SIZE = buf.length;
+    let c = new Array(SIZE).fill(0);
+    for (let i = 0; i < SIZE; i++) { for (let j = 0; j < SIZE - i; j++) { c[i] = c[i] + buf[j] * buf[j + i]; } }
+    let d = 0; while (c[d] > c[d + 1]) d++;
+    let maxval = -1, maxpos = -1;
+    for (let i = d; i < SIZE; i++) { if (c[i] > maxval) { maxval = c[i]; maxpos = i; } }
+    let T0 = maxpos;
+    let x1 = c[T0 - 1], x2 = c[T0], x3 = c[T0 + 1];
+    let a = (x1 + x3 - 2 * x2) / 2;
+    let b = (x3 - x1) / 2;
+    if (a) T0 = T0 - b / (2 * a);
+    return sampleRate / T0;
+}
+
+// 3. Maestro Listening Trigger
+maestroBtn.addEventListener('click', async () => {
+    if (isListening) return;
+    try {
+        statusEl.textContent = 'AWAKENING MAESTRO...';
+        microphoneStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 2048;
+        microphoneStream.getAudioTracks()[0].connect(audioContext.createMediaStreamDestination());
+        const source = audioContext.createMediaStreamSource(microphoneStream);
+        source.connect(analyser);
+        
+        isListening = true;
+        statusEl.textContent = 'LISTENING... PLAY ONE CLEAR NOTE';
+        
+        let detectedPitches = [];
+        const buf = new Float32Array(2048);
+        const listeningInterval = setInterval(() => {
+            analyser.getFloatTimeDomainData(buf);
+            let pitch = autoCorrelate(buf, audioContext.sampleRate);
+            if (pitch !== -1) detectedPitches.push(pitch);
+        }, 100);
+
+        setTimeout(() => {
+            clearInterval(listeningInterval);
+            isListening = false;
+            microphoneStream.getTracks().forEach(track => track.stop());
+            if(audioContext.state !== 'closed') audioContext.close();
+            
+            if (detectedPitches.length > 0) {
+                let averagePitch = detectedPitches.reduce((a, b) => a + b, 0) / detectedPitches.length;
+                let noteName = noteStrings[noteFromPitch(averagePitch) % 12];
+                
+                statusEl.textContent = `DETECTED: ${noteName} (${Math.round(averagePitch)} HZ)`;
+
+                if (voiceEnabled && 'speechSynthesis' in window) {
+                    window.speechSynthesis.speak(new SpeechSynthesisUtterance(`The maestro hears ${noteName} at ${Math.round(averagePitch)} hertz.`));
+                }
+                if (hapticsEnabled && navigator.vibrate) navigator.vibrate(200);
+            } else { 
+                statusEl.textContent = "TOO QUIET. TAP TO TRY AGAIN."; 
+            }
+        }, 4000);
+    } catch (err) {
+        statusEl.textContent = 'MICROPHONE ACCESS DENIED.';
+    }
+});
   </script>
 </body>
 </html>
